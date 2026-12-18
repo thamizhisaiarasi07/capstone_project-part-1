@@ -1,0 +1,47 @@
+
+body {
+    background-color: #EDE7F6;
+    color: #3E3155;
+}
+
+nav {
+    background-color: #70549A;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+button {
+    background-color: #9575CD;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #70549A;
+}
+
+input,
+textarea,
+select {
+    background-color: #FFFFFF;
+    color: #3E3155;
+    border: 1px solid #B39DDB;
+}
+
+h1, h2, h3 {
+    color: #70549A;
+}
+
+a {
+    color: #70549A;
+}
+
+hr {
+    border: 1px solid #B39DDB;
+}
