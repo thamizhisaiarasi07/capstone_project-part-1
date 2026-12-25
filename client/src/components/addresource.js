@@ -1,7 +1,10 @@
 
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { getToken, handleAuthResponse } from "./auth";
 
 function AddResource() {
+    const navigate = useNavigate();
     const [title, setTitle] = useState("");
     const [category, setCategory] = useState("");
     const [description, setDescription] = useState("");
@@ -16,8 +19,7 @@ function AddResource() {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "name": localStorage.getItem("adminName"),
-                    "password": "admin123"
+                    Authorization: `Bearer ${getToken()}`
                 },
                 body: JSON.stringify({
                     title,
@@ -29,6 +31,7 @@ function AddResource() {
             });
 
             const data = await response.json();
+            if (!handleAuthResponse(response, navigate)) return;
 
             if (response.ok) {
                 alert("Resource Added Successfully!");

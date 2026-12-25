@@ -1,12 +1,19 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { isAuthenticated } from "./auth";
 
 function AdminLogin() {
     const [name, setName] = useState("");
     const [password, setPassword] = useState("");
 
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (isAuthenticated()) {
+            navigate("/admin-dashboard", { replace: true });
+        }
+    }, [navigate]);
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -23,7 +30,8 @@ function AdminLogin() {
             const data = await response.json();
 
             if (response.ok) {
-                localStorage.setItem("adminName", data.admin.name);
+                sessionStorage.setItem("adminToken", data.token);
+                sessionStorage.setItem("adminName", data.admin.name);
                 navigate("/admin-dashboard", { replace: true });
             } else {
                 alert(data.message);

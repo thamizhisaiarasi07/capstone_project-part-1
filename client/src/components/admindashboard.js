@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { getToken, handleAuthResponse, logout } from "./auth";
 
 function AdminDashboard() {
     const [resources, setResources] = useState([]);
+    const navigate = useNavigate();
 
     const fetchResources = () => {
         fetch("http://localhost:5000/resources")
@@ -23,13 +25,13 @@ function AdminDashboard() {
                     {
                         method: "DELETE",
                         headers: {
-                            name: localStorage.getItem("adminName"),
-                            password: "admin123"
+                            Authorization: `Bearer ${getToken()}`
                         }
                     }
                 );
 
                 const data = await response.json();
+                if (!handleAuthResponse(response, navigate)) return;
 
                 if (response.ok) {
                     alert("Resource Deleted Successfully!");
@@ -46,6 +48,7 @@ function AdminDashboard() {
     return (
         <div>
             <h1>Admin Dashboard</h1>
+            <button type="button" onClick={() => logout(navigate)}>Logout</button>
 
             <Link to="/add-resource">
                 <button>Add Resource</button>

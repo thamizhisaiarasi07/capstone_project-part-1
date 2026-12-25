@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { getToken, handleAuthResponse } from "./auth";
 
 function EditResource() {
     const { id } = useParams();
@@ -33,8 +34,7 @@ function EditResource() {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
-                    "name": localStorage.getItem("adminName"),
-                    "password": "admin123"
+                    Authorization: `Bearer ${getToken()}`
                 },
                 body: JSON.stringify({
                     title,
@@ -46,6 +46,7 @@ function EditResource() {
             });
 
             const data = await response.json();
+            if (!handleAuthResponse(response, navigate)) return;
 
             if (response.ok) {
                 alert("Resource Updated Successfully!");
