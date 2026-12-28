@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getToken, handleAuthResponse, logout } from "./auth";
@@ -7,7 +8,7 @@ function AdminDashboard() {
     const navigate = useNavigate();
 
     const fetchResources = () => {
-        fetch("http://localhost:5000/resources")
+        fetch("https://women-support-portal-backend.onrender.com/resources")
             .then((response) => response.json())
             .then((data) => setResources(data))
             .catch((error) => console.log("Error:", error));
@@ -21,7 +22,7 @@ function AdminDashboard() {
         if (window.confirm("Are you sure you want to delete this resource?")) {
             try {
                 const response = await fetch(
-                    `http://localhost:5000/resources/${id}`,
+                    `https://women-support-portal-backend.onrender.com/resources/${id}`,
                     {
                         method: "DELETE",
                         headers: {
