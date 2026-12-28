@@ -14,7 +14,7 @@ function EditResource() {
     const [websiteLink, setWebsiteLink] = useState("");
 
     useEffect(() => {
-        fetch(`http://localhost:5000/resources/${id}`)
+        fetch(`https://women-support-portal-backend.onrender.com/resources/${id}`)
             .then((response) => response.json())
             .then((data) => {
                 setTitle(data.title);
@@ -30,7 +30,7 @@ function EditResource() {
         e.preventDefault();
 
         try {
-            const response = await fetch(`http://localhost:5000/resources/${id}`, {
+            const response = await fetch(`https://women-support-portal-backend.onrender.com/resources/${id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
