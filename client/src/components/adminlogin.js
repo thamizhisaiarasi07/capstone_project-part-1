@@ -30,11 +30,12 @@ function AdminLogin() {
             const data = await response.json();
 
             if (response.ok) {
-                sessionStorage.setItem("adminToken", data.token);
                 sessionStorage.setItem("adminName", data.admin.name);
+                sessionStorage.setItem("adminPassword", password);
+
                 navigate("/admin-dashboard", { replace: true });
             } else {
-                alert(data.message);
+                alert(data.message || "Login Failed");
             }
 
         } catch (error) {
