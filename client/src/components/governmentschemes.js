@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 
 function GovernmentSchemes() {
@@ -5,7 +6,7 @@ function GovernmentSchemes() {
     const [search, setSearch] = useState("");
 
     useEffect(() => {
-        fetch("http://localhost:5000/resources?category=Government%20Schemes")
+        fetch("https://women-support-portal-backend.onrender.com/resources?category=Government%20Schemes")
             .then((response) => response.json())
             .then((data) => setResources(data))
             .catch((error) => console.log("Error:", error));
