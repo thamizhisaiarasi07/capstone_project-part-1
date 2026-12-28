@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 
 function Helplines() {
@@ -5,7 +6,7 @@ function Helplines() {
     const [search, setSearch] = useState("");
 
     useEffect(() => {
-        fetch("http://localhost:5000/resources?category=Helplines")
+        fetch("https://women-support-portal-backend.onrender.com/resources?category=Helplines")
             .then((response) => response.json())
             .then((data) => setResources(data))
             .catch((error) => console.log("Error:", error));
