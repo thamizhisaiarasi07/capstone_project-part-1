@@ -21,12 +21,15 @@ function AdminDashboard() {
     const handleDelete = async (id) => {
         if (window.confirm("Are you sure you want to delete this resource?")) {
             try {
+                const admin = getToken();
+
                 const response = await fetch(
                     `https://women-support-portal-backend.onrender.com/resources/${id}`,
                     {
                         method: "DELETE",
                         headers: {
-                            Authorization: `Bearer ${getToken()}`
+                            name: admin.name,
+                            password: admin.password
                         }
                     }
                 );
