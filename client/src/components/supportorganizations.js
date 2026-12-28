@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 
 function SupportOrganizations() {
@@ -5,7 +6,7 @@ function SupportOrganizations() {
     const [search, setSearch] = useState("");
 
     useEffect(() => {
-        fetch("http://localhost:5000/resources?category=Support%20Organizations")
+        fetch("https://women-support-portal-backend.onrender.com/resources?category=Support%20Organizations")
             .then((response) => response.json())
             .then((data) => setResources(data))
             .catch((error) => console.log("Error:", error));
