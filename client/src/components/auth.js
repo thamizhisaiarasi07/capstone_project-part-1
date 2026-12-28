@@ -1,13 +1,21 @@
 
-export const getToken = () => sessionStorage.getItem("adminToken");
+export const getToken = () => {
+    return {
+        name: sessionStorage.getItem("adminName"),
+        password: sessionStorage.getItem("adminPassword")
+    };
+};
 
 export const isAuthenticated = () => {
-    return !!getToken();
+    return !!(
+        sessionStorage.getItem("adminName") &&
+        sessionStorage.getItem("adminPassword")
+    );
 };
 
 export const clearAuth = () => {
-    sessionStorage.removeItem("adminToken");
     sessionStorage.removeItem("adminName");
+    sessionStorage.removeItem("adminPassword");
 };
 
 export const logout = (navigate) => {
