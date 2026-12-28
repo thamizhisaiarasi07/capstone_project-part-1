@@ -9,8 +9,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// MongoDB Connection
-mongoose.connect("mongodb://127.0.0.1:27017/women_support_portal")
+// MongoDB Connection - MongoDB Atlas
+mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("MongoDB Connected Successfully!");
     })
@@ -129,22 +129,23 @@ const resourceSchema = new mongoose.Schema({
         type: String
     },
 
-   websiteLink: {
-    type: String,
-    validate: {
-        validator: function(value) {
-            if (!value) return true;
+    websiteLink: {
+        type: String,
+        validate: {
+            validator: function(value) {
+                if (!value) return true;
 
-            try {
-                const url = new URL(value);
-                return url.protocol === "http:" || url.protocol === "https:";
-            } catch (error) {
-                return false;
-            }
-        },
-        message: "Please enter a valid website URL"
-    }
-},
+                try {
+                    const url = new URL(value);
+                    return url.protocol === "http:" || url.protocol === "https:";
+                } catch (error) {
+                    return false;
+                }
+            },
+            message: "Please enter a valid website URL"
+        }
+    },
+
     dateAdded: {
         type: Date,
         default: Date.now
@@ -292,7 +293,7 @@ app.delete("/resources/:id", verifyAdmin, async (req, res) => {
 });
 
 // Server Port
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 // Start Server
 app.listen(PORT, () => {
