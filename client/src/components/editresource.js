@@ -30,11 +30,14 @@ function EditResource() {
         e.preventDefault();
 
         try {
+            const admin = getToken();
+
             const response = await fetch(`https://women-support-portal-backend.onrender.com/resources/${id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
-                    Authorization: `Bearer ${getToken()}`
+                    name: admin.name,
+                    password: admin.password
                 },
                 body: JSON.stringify({
                     title,
